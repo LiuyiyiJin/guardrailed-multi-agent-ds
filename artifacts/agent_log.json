@@ -1,0 +1,113 @@
+[
+  {
+    "role": "planner",
+    "action": "created_contract",
+    "evidence": {
+      "stratified_split": true,
+      "preprocessing_inside_pipeline": true,
+      "cv_on_training_only": true,
+      "holdout_used_for_model_selection": false,
+      "baseline_included": true,
+      "seed": 42
+    }
+  },
+  {
+    "role": "data_loader",
+    "action": "loaded_dataset",
+    "evidence": {
+      "source": "seaborn.titanic",
+      "rows": 891,
+      "columns": 11,
+      "class_balance": {
+        "0": 549,
+        "1": 342
+      }
+    }
+  },
+  {
+    "role": "eda",
+    "action": "profiled_data",
+    "evidence": {
+      "missing": {
+        "pclass": 0,
+        "age": 177,
+        "sibsp": 0,
+        "parch": 0,
+        "fare": 0,
+        "sex": 0,
+        "embarked": 2,
+        "class": 0,
+        "who": 0,
+        "adult_male": 0,
+        "alone": 0
+      },
+      "numeric": [
+        "pclass",
+        "age",
+        "sibsp",
+        "parch",
+        "fare"
+      ]
+    }
+  },
+  {
+    "role": "splitter",
+    "action": "created_holdout",
+    "evidence": {
+      "train_rows": 712,
+      "holdout_rows": 179,
+      "train_class_counts": {
+        "0": 439,
+        "1": 273
+      },
+      "holdout_class_counts": {
+        "0": 110,
+        "1": 69
+      },
+      "stratified": true
+    }
+  },
+  {
+    "role": "modeler",
+    "action": "selected_candidate",
+    "evidence": {
+      "model": "logistic_regression",
+      "cv_on": "training_only",
+      "cv_mean": {
+        "accuracy": 0.8160149709445484,
+        "balanced_accuracy": 0.800316382212934,
+        "f1": 0.7539829284716948,
+        "roc_auc": 0.8625590149140306
+      }
+    }
+  },
+  {
+    "role": "evaluator",
+    "action": "performed_final_holdout_evaluation",
+    "evidence": {
+      "holdout_used_for_model_selection": false,
+      "metrics": {
+        "accuracy": 0.8324022346368715,
+        "balanced_accuracy": 0.8150197628458498,
+        "precision": 0.8095238095238095,
+        "recall": 0.7391304347826086,
+        "f1": 0.7727272727272727,
+        "roc_auc": 0.8682476943346509
+      }
+    }
+  },
+  {
+    "role": "validator",
+    "action": "issued_verdict",
+    "evidence": {
+      "verdict": "go",
+      "reasons": [
+        "stratified split",
+        "all learned preprocessing is inside Pipeline",
+        "baseline and multi-metric evaluation present",
+        "CV was training-only",
+        "holdout was not used for model selection"
+      ]
+    }
+  }
+]

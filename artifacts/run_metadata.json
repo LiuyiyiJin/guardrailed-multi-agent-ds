@@ -1,0 +1,22 @@
+{
+  "contract": {
+    "stratified_split": true,
+    "preprocessing_inside_pipeline": true,
+    "cv_on_training_only": true,
+    "holdout_used_for_model_selection": false,
+    "baseline_included": true,
+    "seed": 42
+  },
+  "model_metrics": {
+    "accuracy": 0.8324022346368715,
+    "balanced_accuracy": 0.8150197628458498,
+    "precision": 0.8095238095238095,
+    "recall": 0.7391304347826086,
+    "f1": 0.7727272727272727,
+    "roc_auc": 0.8682476943346509
+  },
+  "environment": {
+    "python": "3.13.15",
+    "platform": "Windows-11-10.0.26300-SP0"
+  }
+}
