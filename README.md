@@ -32,4 +32,4 @@ The script downloads the public Titanic table through seaborn on first run. No r
 
 ## Video
 
-Video is not included. `VIDEO_SCRIPT.md` contains a short capture plan and exact commands.
+Project walkthrough video: [Watch on YouTube](https://youtu.be/CHFhr9456oI)
